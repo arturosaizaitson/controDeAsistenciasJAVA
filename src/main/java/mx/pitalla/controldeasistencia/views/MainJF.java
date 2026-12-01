@@ -14,6 +14,9 @@ import static javax.swing.JOptionPane.YES_NO_OPTION;
 import javax.swing.table.DefaultTableModel;
 import mx.pitalla.controldeasistencia.models.ConexionDB;
 import com.formdev.flatlaf.FlatLightLaf;
+import java.util.List;
+import mx.pitalla.controldeasistencia.entities.Carrera;
+import mx.pitalla.controldeasistencia.models.CarreraModel;
 
 /**
  *
@@ -29,6 +32,13 @@ public class MainJF extends javax.swing.JFrame {
         ventanaLogin.setVisible(true);
         
         initComponents();
+        
+        CarreraModel carreraModel = new CarreraModel();
+        List<Carrera> carreras =  carreraModel.listar();
+        System.out.println("CARRERAS");
+        System.out.println(carreras);
+        
+        
     //    cargarTablaClases();
     }
 
