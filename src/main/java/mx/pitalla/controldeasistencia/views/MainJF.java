@@ -15,6 +15,7 @@ import javax.swing.table.DefaultTableModel;
 import mx.pitalla.controldeasistencia.models.ConexionDB;
 import com.formdev.flatlaf.FlatLightLaf;
 import java.util.List;
+import mx.pitalla.controldeasistencia.controllers.CarreraController;
 import mx.pitalla.controldeasistencia.entities.Carrera;
 import mx.pitalla.controldeasistencia.models.CarreraModel;
 
@@ -29,17 +30,12 @@ public class MainJF extends javax.swing.JFrame {
      */
     public MainJF() {
         LoginJD ventanaLogin = new LoginJD(this,true);
-        ventanaLogin.setVisible(true);
-        
+        ventanaLogin.setVisible(true); 
         initComponents();
         
-        CarreraModel carreraModel = new CarreraModel();
-        List<Carrera> carreras =  carreraModel.listar();
-        System.out.println("CARRERAS");
-        System.out.println(carreras);
-        
-        
-    //    cargarTablaClases();
+        CarreraController carrerasController = new CarreraController();
+        carrerasController.llenarTabla(tblClases); 
+ 
     }
 
     /**
@@ -62,7 +58,7 @@ public class MainJF extends javax.swing.JFrame {
         jLabel4 = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tblClases = new javax.swing.JTable();
         jLabel3 = new javax.swing.JLabel();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
@@ -84,7 +80,6 @@ public class MainJF extends javax.swing.JFrame {
         jPanel3.setBackground(new java.awt.Color(0, 48, 146));
 
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel1.setIcon(new javax.swing.ImageIcon("C:\\Users\\alumnog\\Documents\\NetBeansProjects\\ControlDeAsistencia\\src\\main\\java\\assets\\itsonlogo.png")); // NOI18N
 
         jButton1.setBackground(new java.awt.Color(0, 48, 146));
         jButton1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
@@ -184,8 +179,8 @@ public class MainJF extends javax.swing.JFrame {
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
         jPanel1.setPreferredSize(new java.awt.Dimension(50, 251));
 
-        jTable1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tblClases.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        tblClases.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null, null},
                 {null, null, null, null, null, null, null},
@@ -196,7 +191,7 @@ public class MainJF extends javax.swing.JFrame {
                 "N. Clase", "Nombre Clase", "Fecha", "Hora inicio", "Hora fin", "Aula", "Registro"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(tblClases);
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(0, 102, 255));
@@ -357,13 +352,13 @@ public static void main(String args[]) {
     private javax.swing.JRadioButtonMenuItem jRadioButtonMenuItem1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JPopupMenu.Separator jSeparator1;
-    private javax.swing.JTable jTable1;
+    private javax.swing.JTable tblClases;
     // End of variables declaration//GEN-END:variables
 
 
 private void cargarTablaClases() {
     // Reemplaza "jTable1" si le pusiste otro nombre de variable a tu tabla
-    DefaultTableModel modelo = (DefaultTableModel) jTable1.getModel();
+    DefaultTableModel modelo = (DefaultTableModel) tblClases.getModel();
     modelo.setRowCount(0); // Limpia las filas vacías del diseñador
 
     // Ajusta el nombre de la tabla y columnas según tu base de datos en MySQL
