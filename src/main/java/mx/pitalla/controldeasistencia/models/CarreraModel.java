@@ -25,7 +25,16 @@ public class CarreraModel {
     }
     
     //creamos un nuevo registro de carrera
-    public void insertar(){ }
+    public boolean insertar(Carrera carrera){
+    String sql ="INSERT INTO carreras (nombre, campus, telefono) values(?,?,?)";
+            try( Connection con = ConexionDB.getConnection() ){
+              int filas = runner.update(con,sql,carrera.getNombre(),carrera.getCampus(),carrera.getTelefono());
+            return filas >0;
+        }catch(SQLException e){
+            System.err.println("Error al listar carreras: "+e.getMessage());
+            return false;
+        } 
+    }
     
     //obtenemos un registro por su id
     public void obtenerPorId(){}
@@ -34,7 +43,17 @@ public class CarreraModel {
     public void actualizar(){}
     
     //eliminamos el registro de una carrera
-    public void eliminar(){}
+    public boolean eliminar(int id){
+        String sql ="DELETE  FROM carreras where id = ?";
+            try( Connection con = ConexionDB.getConnection() ){
+              int filas = runner.update(con,sql,id);
+            return filas >0;
+        }catch(SQLException e){
+            System.err.println("Error al listar carreras: "+e.getMessage());
+            return false;
+        } 
+    
+    }
     
     //busca por algunas columnas de el registro de la carrea
     //public void buscar(){}

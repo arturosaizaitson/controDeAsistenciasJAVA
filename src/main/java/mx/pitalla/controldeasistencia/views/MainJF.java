@@ -33,8 +33,7 @@ public class MainJF extends javax.swing.JFrame {
         ventanaLogin.setVisible(true); 
         initComponents();
         
-        CarreraController carrerasController = new CarreraController();
-        carrerasController.llenarTabla(tblClases); 
+
  
     }
 
@@ -269,6 +268,11 @@ public class MainJF extends javax.swing.JFrame {
         jMenuBar1.add(jMenu7);
 
         jMenu8.setText("Carreras");
+        jMenu8.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jMenu8MouseClicked(evt);
+            }
+        });
         jMenuBar1.add(jMenu8);
 
         setJMenuBar(jMenuBar1);
@@ -311,6 +315,13 @@ public class MainJF extends javax.swing.JFrame {
         
         
     }//GEN-LAST:event_jMenuItem1ActionPerformed
+
+    private void jMenu8MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jMenu8MouseClicked
+CarrerasJD ventana = new CarrerasJD(this,true);
+ventana.setVisible(true);
+
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jMenu8MouseClicked
 
     /**
      * @param args the command line arguments

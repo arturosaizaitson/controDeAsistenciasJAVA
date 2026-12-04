@@ -40,5 +40,13 @@ public class CarreraController {
         
     }
     
+    public boolean insertar(Carrera carrera){
+     return carreraModel.insertar(carrera);
+    }
+    
+    public boolean eliminar(int id){
+        return carreraModel.eliminar(id);
+    }
+    
     
 }
