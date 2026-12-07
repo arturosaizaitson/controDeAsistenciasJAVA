@@ -7,6 +7,7 @@ import java.sql.SQLException;
 import java.util.List;
 import mx.pitalla.controldeasistencia.entities.Carrera;
 import org.apache.commons.dbutils.QueryRunner;
+import org.apache.commons.dbutils.handlers.BeanHandler;
 import org.apache.commons.dbutils.handlers.BeanListHandler;
 
 public class CarreraModel {
@@ -37,10 +38,28 @@ public class CarreraModel {
     }
     
     //obtenemos un registro por su id
-    public void obtenerPorId(){}
+    public Carrera obtenerPorId(int id){
+            String sql= "SELECT * FROM carreras where id=?";
+        try( Connection con = ConexionDB.getConnection() ){
+            return runner.query(con,sql, new BeanHandler<>(Carrera.class),id);
+        }catch(SQLException e){
+            System.err.println("Error al listar carreras: "+e.getMessage());
+            return null;
+        }
+    }
     
     //actualizamos la informacion de una carrera
-    public void actualizar(){}
+    public boolean actualizar(Carrera carrera){
+        String sql ="UPDATE carreras set nombre = ?, campus = ?, telefono = ? where id = ?";
+        try( Connection con = ConexionDB.getConnection() ){
+          int filas = runner.update(con,sql,carrera.getNombre(),carrera.getCampus(),carrera.getTelefono(),carrera.getId());
+        return filas >0;
+        }catch(SQLException e){
+        System.err.println("Error al listar carreras: "+e.getMessage());
+        return false;
+        
+        } 
+    }
     
     //eliminamos el registro de una carrera
     public boolean eliminar(int id){
